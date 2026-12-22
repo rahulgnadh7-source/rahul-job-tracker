@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rahul Job Tracker</title>
+<style>body{margin:0;font-family:system-ui,sans-serif;background:#0f172a;color:#fff;padding:16px}h1{font-size:24px}.sub{color:#94a3b8;font-size:12px}.card{background:#1e293b;border-radius:18px;padding:16px;margin-top:14px}input,select,button{font:inherit;border-radius:12px;padding:12px}input{width:100%;box-sizing:border-box;background:#0f172a;color:#fff;border:1px solid #334155;margin-bottom:10px}button{width:100%;background:linear-gradient(90deg,#0ea5e9,#2563eb);color:#fff;border:0;font-weight:700}.job{display:flex;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid #334155}.job span{flex:1}select{background:#0f172a;color:#fff;border:1px solid #334155}</style><style>body{background:radial-gradient(600px 400px at 20% 0%,#164e63,transparent),radial-gradient(600px 500px at 90% 30%,#581c87,transparent),#0f0a1f!important}.card{background:rgba(88,28,135,.25)!important;border:1px solid rgba(192,132,252,.55);box-shadow:0 0 24px rgba(168,85,247,.35)}button{background:linear-gradient(90deg,#22d3ee,#a855f7)!important}</style></head>
+<body><h1>💼 Rahul Job Tracker</h1><div class="sub">Version: 22 Dec New Layout</div>
+<div class="card"><input id="name" placeholder="Job / Company name"><button onclick="add()">➕ Add Job</button></div>
+<div class="card" id="list"></div>
+<script>let jobs=JSON.parse(localStorage.getItem('rahul-jobs')||'[{"name":"Heavy Driver — Romania","status":"Waiting"},{"name":"Housekeeping — Bucharest","status":"Waiting"}]');
+function save(){localStorage.setItem('rahul-jobs',JSON.stringify(jobs))}
+function render(){list.innerHTML=jobs.map((j,i)=>'<div class="job"><span>'+j.name+'</span><select onchange="jobs['+i+'].status=this.value;save()">'+['Waiting','Applied','Interview','Got job','Rejected'].map(s=>'<option '+(s===j.status?'selected':'')+'>'+s+'</option>').join('')+'</select></div>').join('')||'No jobs yet'}
+function add(){const v=name.value.trim();if(!v)return;jobs.push({name:v,status:'Waiting'});name.value='';save();render()}
+render();</script></body></html>
